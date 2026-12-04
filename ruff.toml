@@ -9,7 +9,3 @@ ignore = [
     "E731", # short lambdas assigned to names are kept as they are
     "E741", # `l` is the usual name for a line in these scripts
 ]
-
-[lint.per-file-ignores]
-# real bug: `sys` is used without being imported; fixed in a separate change, not in this formatting-only rollout
-"tools/link_atoms.py" = ["F821"]
