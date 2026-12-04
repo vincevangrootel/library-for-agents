@@ -14,6 +14,10 @@ Everything runs through one command, `library.py` (`doctor`, `new`, `estimate`, 
 6. The library is private. Never make its repository public.
 7. If a book fails, report it in one line and continue with the others; do not retry paid stages without asking.
 
+## Code standards
+
+For changes to this repository's own code. ruff 0.17.6 formats and lints the Python (`ruff format . && ruff check .`, settings in `ruff.toml`). Tests run with `python tests/test_safety.py`. CI runs both, plus a compile check, a no-books check and a secret scan, on every push and pull request. Keep changes small and never hide an error.
+
 ## Reference
 
 - `README.md`: levels, value, cost, commands
