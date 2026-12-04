@@ -2,7 +2,13 @@
 """Embed paragraphs of non-fiction library books. Resumable: one .npz per book.
 Derived data only; 02-text stays immutable. Output is derived from the books: keep private."""
 
-import json, os, re, glob, sys, time, urllib.request, concurrent.futures
+import json
+import os
+import re
+import glob
+import sys
+import time
+import concurrent.futures
 import numpy as np
 import urllib.request as _ur
 

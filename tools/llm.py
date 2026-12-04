@@ -12,7 +12,12 @@ Embeddings are a separate route (LIBRARY_EMBED_PROVIDER: openrouter | voyage | o
 subscriptions do not include an embeddings endpoint.
 """
 
-import json, os, re, subprocess, tempfile, time, urllib.request
+import json
+import os
+import subprocess
+import tempfile
+import time
+import urllib.request
 
 ROUTE = os.environ.get("LIBRARY_LLM", "openrouter").strip().lower()
 ROUTES = ("openrouter", "anthropic", "openai", "claude-code", "codex")

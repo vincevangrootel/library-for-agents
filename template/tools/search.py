@@ -10,7 +10,14 @@ manifest or chapter file changes; --rebuild forces it.
 Each hit gives book, chapter, heading, paragraph id range and a snippet; open the chapter file and go to the ids.
 """
 
-import argparse, glob, hashlib, json, os, re, sqlite3, sys
+import argparse
+import glob
+import hashlib
+import json
+import os
+import re
+import sqlite3
+import sys
 
 PARA = re.compile(r"^(.*?)\s\^([a-z0-9]+-\d{3,})\s*$")
 HEAD = re.compile(r"^(#{1,6})\s+(.*)$")

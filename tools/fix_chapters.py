@@ -1,6 +1,9 @@
 """Model pass (judge model): decide which manifest documents are body chapters; rewrite `kind`, keep `kind_original`."""
 
-import sys, os, json, re, urllib.request
+import sys
+import os
+import json
+import re
 import urllib.request as _ur
 
 _o = _ur.build_opener()

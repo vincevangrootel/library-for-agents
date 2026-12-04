@@ -1,6 +1,9 @@
 """Offline safety checks: no network, no API keys, no real books."""
 
-import os, sys, tempfile, zipfile
+import os
+import sys
+import tempfile
+import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "ingest"))

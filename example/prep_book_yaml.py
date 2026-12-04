@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Resolve the one 'review' document (the title page) and set content_type in the example book.yaml. Usage: prep_book_yaml.py BOOKDIR"""
 
-import sys, yaml
+import sys
+import yaml
 
 f = sys.argv[1] + "/book.yaml"
 y = yaml.safe_load(open(f))

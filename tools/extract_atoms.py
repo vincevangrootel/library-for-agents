@@ -2,7 +2,12 @@
 """Atom trial: extract atomic claims per chapter (model route: tools/llm.py). Derived data: keep private.
 Output: $LIBRARY_INDEX/atoms/<book>.jsonl (one atom per line). Resumable per chapter."""
 
-import json, os, re, glob, sys, time, urllib.request, concurrent.futures
+import json
+import os
+import re
+import glob
+import sys
+import concurrent.futures
 
 ROOT = os.environ.get("LIBRARY_ROOT", os.getcwd())
 OUT = os.environ.get("ATOMS_OUT", os.path.join(os.environ.get("LIBRARY_INDEX", os.path.join(ROOT, "index")), "atoms"))

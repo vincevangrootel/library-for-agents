@@ -7,7 +7,12 @@ DEST must not exist or be empty. --books copies every .epub found in DIR into DE
 By default runs `git init` in DEST (the library is meant to be a private Git repo); --no-git skips it. Writes DEST/.library.env with the paths the tools use.
 """
 
-import argparse, glob, os, shutil, subprocess, sys
+import argparse
+import glob
+import os
+import shutil
+import subprocess
+import sys
 
 ap = argparse.ArgumentParser()
 ap.add_argument("dest")

@@ -2,7 +2,8 @@
 """Generate a small synthetic non-fiction EPUB (original text, public domain / CC0) for trying the pipeline.
 Usage: make_example_epub.py OUT.epub"""
 
-import sys, zipfile
+import sys
+import zipfile
 
 TITLE, AUTHOR = "A Field Guide to Keeping Notes", "Alex Example"
 CHAPTERS = [

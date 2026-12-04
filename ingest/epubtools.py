@@ -1,7 +1,11 @@
 """EPUB reading and deterministic Markdown rendering. No LLM, no guessing: the book's own
 structure and a per-book class map (book.yaml) decide what every element becomes."""
 
-import hashlib, io, posixpath, re, zipfile
+import hashlib
+import io
+import posixpath
+import re
+import zipfile
 import xml.etree.ElementTree as ET
 from urllib.parse import unquote, urldefrag
 from bs4 import BeautifulSoup, NavigableString, Tag, Comment, ProcessingInstruction
@@ -641,7 +645,7 @@ def serialize(blocks, chid, fig_ids):
             out.append(f"<!-- figure:{fid} -->")
             ext = safe_ext(b.fig["path"])
             out.append(f"![{fid}](figures/{fid}{ext})")
-            out.append(f"<!-- /figure -->")
+            out.append("<!-- /figure -->")
     return "\n".join(out) + "\n", n
 
 

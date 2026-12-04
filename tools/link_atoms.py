@@ -1,4 +1,9 @@
-import json, os, glob, urllib.request, numpy as np, collections, re
+import json
+import os
+import glob
+import numpy as np
+import collections
+import re
 import urllib.request as _ur
 
 _o = _ur.build_opener()

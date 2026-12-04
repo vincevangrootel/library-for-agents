@@ -22,7 +22,14 @@ Run `add` from inside the library folder, or pass --lib. Settings come from the 
 Model routes (OpenRouter, Anthropic/OpenAI API, Claude or Codex subscription): docs/MODELS.md.
 """
 
-import argparse, glob, json, os, re, shutil, subprocess, sys
+import argparse
+import glob
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(REPO, "ingest"))
@@ -361,7 +368,7 @@ def gate(slug, stages, root, publish=False):
     args = [os.path.join(REPO, "tools", "book_gate.py"), slug, "--stages", stages, "--repair-text"] + (
         [] if publish else ["--no-publish"]
     )
-    r = run(args, root, quiet=True)
+    run(args, root, quiet=True)
     p = os.path.join(root, "books", slug, "05-verify", "import-gate.json")
     return json.load(open(p)) if os.path.exists(p) else {"verdict": "FAIL"}
 

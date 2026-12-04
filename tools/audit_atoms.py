@@ -2,7 +2,13 @@
 Usage: audit_atoms.py <slug> [n=24]   Writes ATOMS_OUT/_audit/<slug>.json and prints a summary.
 Sample is seeded and spread across chapters. Judge sees the claim and its cited paragraphs only."""
 
-import json, os, re, sys, random, collections, concurrent.futures
+import json
+import os
+import re
+import sys
+import random
+import collections
+import concurrent.futures
 
 slug = sys.argv[1]
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 24

@@ -5,7 +5,12 @@ source characters come from the EPUB via bs4 get_text, output characters from th
   verify_text.py BOOKDIR [--report 05-verify/text.json]    exit 0 = pass, 1 = fail
 """
 
-import argparse, difflib, hashlib, json, os, re, sys
+import argparse
+import difflib
+import json
+import os
+import re
+import sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -82,7 +87,6 @@ def main():
 
     ids = set()
     all_pids = set()
-    img_total_src = 0
     for m in man["documents"]:
         d = docs[m["source_file"]]
         path = os.path.join(bd, "02-text", "chapters", m["md"])
@@ -123,7 +127,7 @@ def main():
             err(f"{fm['id']}: paragraph ids not sequential")
         all_pids.update(pids)
         # 4 images
-        soup = parse_html(e.text(m["source_file"]))
+        parse_html(e.text(m["source_file"]))
         nblocks = len(re.findall(r"<!-- figure:", body))
         if nblocks != fm["figures"]:
             err(f"{fm['id']}: figure count {nblocks} != front matter {fm['figures']}")

@@ -3,7 +3,12 @@
 Usage: search.py "question" [-k 8] [--book SLUG_SUBSTRING] [--json] [--text-chars 300]
 Needs the embedding key (to embed the query). Results contain book text: keep them private unless you own the rights."""
 
-import argparse, glob, json, os, re, sys, urllib.request
+import argparse
+import glob
+import json
+import os
+import re
+import sys
 import numpy as np
 import urllib.request as _ur
 

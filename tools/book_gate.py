@@ -13,8 +13,20 @@ Stages (stop at first FAIL; every run writes books/<slug>/05-verify/import-gate.
 Usage: book_gate.py SLUG... [--check-only] [--redo-atoms] [--repair-text] [--no-publish] [--stages 1,2,3]
 Env: model route + keys per tools/llm.py (LIBRARY_LLM, LIBRARY_EMBED_PROVIDER), ATOM_TIER=flash|sonnet (OpenRouter), LIBRARY_ROOT, LIBRARY_INDEX, LIBRARY_PUBLISH_REMOTE (optional)."""
 
-import argparse, collections, datetime, glob, hashlib, importlib.util, json, os, re, shutil, subprocess, sys
-import numpy as np, yaml
+import argparse
+import collections
+import datetime
+import glob
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import numpy as np
+import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("LIBRARY_ROOT", os.getcwd())

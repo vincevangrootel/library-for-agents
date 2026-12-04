@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Kept for compatibility. Use scripts/setup_library.py instead."""
 
-import os, subprocess, sys
+import os
+import subprocess
+import sys
 
 sys.exit(
     subprocess.call(

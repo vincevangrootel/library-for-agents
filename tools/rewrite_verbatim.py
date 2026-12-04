@@ -3,7 +3,13 @@ Usage: rewrite_verbatim.py <slug> [--dry]   (reads/writes ATOMS_OUT/<slug>.jsonl
 Each rewrite is accepted only if: no 13-gram copy, no run of 7+ words shared with the source, JSON valid.
 Citations (paras) and tags are kept unchanged."""
 
-import json, os, re, sys, datetime, shutil, concurrent.futures
+import json
+import os
+import re
+import sys
+import datetime
+import shutil
+import concurrent.futures
 
 sys.argv_keep = sys.argv
 sys.argv = ["x"]
@@ -58,7 +64,7 @@ def fix(a, pm):
             r = ea.post({"model": ea.MODEL, "messages": [{"role": "user", "content": RP % (a["claim"], src)}]})
             t = r["choices"][0]["message"]["content"]
             new = json.loads(t[t.index("{") : t.rindex("}") + 1])["claim"].strip()
-        except Exception as e:
+        except Exception:
             continue
         if new and longest_shared(new, src) <= 12 and len(words(new)) >= 5:
             return new
@@ -88,7 +94,6 @@ def main():
                 ex_pairs.append((at[i]["claim"], new))
             if not dry:
                 at[i] = dict(at[i], claim=new, rewritten=True)
-    left = sum(1 for i in bad if not any(i == j and n for j, n in zip(bad, res)))
     print("rewritten", ok, "kept old (failed verify)", len(bad) - ok)
     for o, n in ex_pairs:
         print("  OLD:", o[:160], "\n  NEW:", n[:160])

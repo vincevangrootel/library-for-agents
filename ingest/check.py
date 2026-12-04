@@ -6,7 +6,14 @@ Gates: text equality (verify_text) and rebuild reproducibility (rebuild from 01-
 02-text byte for byte). Embeddings and atoms are checked by tools/book_gate.py.
 """
 
-import hashlib, json, os, shutil, subprocess, sys, tempfile, datetime
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import datetime
 import yaml
 
 H = os.path.dirname(os.path.abspath(__file__))

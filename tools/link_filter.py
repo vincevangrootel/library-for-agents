@@ -8,7 +8,11 @@ cross-book score, floored at the global threshold. Output: links/<slug>.json (sa
 format as book_gate s_links) plus links/_filter_report.json.
 Usage: link_filter.py [slug ...]   (default: all books with atoms)"""
 
-import json, os, sys, glob, collections
+import json
+import os
+import sys
+import glob
+import collections
 import numpy as np
 import yaml
 

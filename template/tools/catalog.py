@@ -3,7 +3,11 @@
 catalog.py [--root LIB]
 """
 
-import argparse, glob, json, os, yaml
+import argparse
+import glob
+import json
+import os
+import yaml
 
 
 def main():

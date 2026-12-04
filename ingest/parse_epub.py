@@ -6,11 +6,18 @@ parse_epub.py init     BOOK.epub BOOKDIR         create BOOKDIR skeleton + draft
 parse_epub.py build    BOOKDIR                    render 02-text from 01-source + book.yaml
 """
 
-import argparse, collections, json, os, posixpath, re, shutil, sys
+import argparse
+import collections
+import json
+import os
+import posixpath
+import re
+import shutil
+import sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from epubtools import *
+from epubtools import Epub, Renderer, flat_toc, parse_html, safe_ext, serialize, sha256, source_text
 
 AUTO_ROLES = [  # class-name heuristics used only to draft book.yaml; a reviewer confirms them
     (r"^(h1|h1a|h2|h2a|h3|head\w*|sub\w*head)$", "heading:2"),
