@@ -26,3 +26,7 @@ For changes to this repository's own code. ruff 0.17.6 formats and lints the Pyt
 - `docs/GATE.md`: what PASS, WARN and FAIL mean
 - `docs/ATOMS.md`: what atoms are
 - `docs/MANUAL.md`: running the stages by hand
+
+## Agent setup
+
+Per-repo agent config lives in `docs/agents/`: issue tracker (`issue-tracker.md`, `triage-labels.md`), domain docs (`domain.md`), how to verify (`verify.md`), repo facts (`repo.md`).
