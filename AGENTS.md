@@ -30,3 +30,7 @@ For changes to this repository's own code. ruff 0.17.6 formats and lints the Pyt
 ## Agent setup
 
 Per-repo agent config lives in `docs/agents/`: issue tracker (`issue-tracker.md`, `triage-labels.md`), domain docs (`domain.md`), how to verify (`verify.md`), repo facts (`repo.md`).
+
+## Decisions
+
+The maintainer's decision log is kept outside this repo, in a private wiki (`wiki/library-for-agents/`). Agents with access read its `decisions.md` before changing how something works, and add an entry there when the maintainer decides something.
